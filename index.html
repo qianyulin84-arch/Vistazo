@@ -120,6 +120,36 @@ details p{padding:0 14px 14px;color:var(--soft)}
 .tl iframe{flex:1;width:100%;min-height:calc(100vh - 70px);border:0;display:block}
 .tl .empty{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:var(--soft)}
 .tl .empty h2{font-size:30px;color:var(--ink)}
+.brand{display:none}
+/* ---------- Pantalla de ordenador ---------- */
+@media (min-width:900px){
+  .app{max-width:1240px}
+  .tabs{order:-1;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);align-items:center;gap:6px;padding:10px 32px}
+  .brand{display:block;margin-right:auto;font:700 26px "Playfair Display",Georgia,serif;color:var(--green)}
+  .tab{flex:none;flex-direction:row;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px}
+  .tab.on{background:var(--peach)}
+  .head{padding:36px 40px 12px}
+  .head h1{font-size:52px}
+  .pad{padding:0 40px 40px}
+  #v-inicio .pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;column-gap:40px;row-gap:20px;align-items:start}
+  #v-inicio .pad>:nth-child(1){grid-column:1;grid-row:1}
+  #v-inicio .pad>:nth-child(2){grid-column:1;grid-row:2}
+  #v-inicio .pad>:nth-child(3){grid-column:2;grid-row:1/4}
+  #v-inicio .pad>:nth-child(4){grid-column:1;grid-row:3;align-self:start;max-width:360px}
+  .int{min-height:170px;font-size:15px}
+  .rec .photo{height:380px}
+  .photo .over h2{font-size:34px}
+  #destList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dest .acts{grid-template-columns:1fr}
+  #v-ruta .maps,#fullRoute{max-width:560px}
+  #v-lugar.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:36px;padding:28px 40px 40px;align-items:start}
+  #v-lugar .pl-top{grid-column:1;grid-row:1/4;height:calc(100vh - 140px);min-height:520px;position:sticky;top:96px}
+  #v-lugar .pl-top .photo{border-radius:26px}
+  #v-lugar .steps,#v-lugar #panel,#v-lugar .nav-row{grid-column:2;padding-left:0;padding-right:0}
+  #v-lugar .steps{grid-row:1}#v-lugar #panel{grid-row:2}#v-lugar .nav-row{grid-row:3;align-self:start;padding-top:16px}
+  #v-lugar .panel{padding-left:0;padding-right:0}
+  .tl,.tl iframe{min-height:calc(100vh - 66px)}
+}
 @media (prefers-reduced-motion:no-preference){.view.on,.panel{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
@@ -179,6 +209,7 @@ details p{padding:0 14px 14px;color:var(--soft)}
 </section>
 
 <nav class="tabs" aria-label="Navegación">
+  <span class="brand">Vistazo</span>
   <button class="tab" data-go="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="tab_inicio">Inicio</span></button>
   <button class="tab" data-go="mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="tab_mapa">Mapa</span></button>
   <button class="tab" data-go="ruta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span data-i18n="tab_ruta">Planificar</span></button>
